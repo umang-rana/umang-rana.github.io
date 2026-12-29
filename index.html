@@ -138,19 +138,6 @@
   #starcur{position:fixed;z-index:90;pointer-events:none;color:var(--ink);font-size:18px;transform:translate(-50%,-50%);transition:opacity .3s;mix-blend-mode:difference}
   .clock{font-family:ui-monospace,monospace;font-size:14px}
 
-  /* interesting loader */
-  #loader{flex-direction:column}
-  #loader .lword{font-weight:900;text-transform:uppercase;letter-spacing:-.03em;line-height:.85;font-size:clamp(64px,15vw,210px);text-align:center}
-  #loader .lword.out{color:transparent;-webkit-text-stroke:2px var(--ink)}
-  #loader .pct{font-size:clamp(28px,4.6vw,54px);margin-top:26px}
-  #loader .lcandles{position:absolute;bottom:0;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-end;padding:0 5vw}
-  #loader .lc{display:flex;flex-direction:column;align-items:center;gap:8px;opacity:0;transform:translateY(24px);transition:.5s cubic-bezier(.2,.9,.3,1.4)}
-  #loader .lc.on{opacity:1;transform:none}
-  #loader .lc .f{width:9px;height:22px;background:var(--ink);border-radius:50% 50% 50% 50%/64% 64% 36% 36%;animation:flick 1.6s ease-in-out infinite}
-  #loader .lc .st{width:13px;background:var(--ink);border-radius:3px 3px 0 0}
-  #loader .bar{position:absolute;top:0;left:0;height:4px;background:var(--ink);width:0;transition:width .12s linear}
-  #loader.done{transform:none;clip-path:inset(0 0 100% 0)}
-  #loader{clip-path:inset(0 0 0 0);transition:clip-path .9s cubic-bezier(.76,0,.24,1)}
 </style>
 </head>
 <body>
@@ -272,21 +259,10 @@
 
 <script>
   // preloader counter
-  (function(){let p=0;const el=document.getElementById('pct'),L=document.getElementById('loader'),
-    W=document.getElementById('lword'),BAR=document.getElementById('lbar'),LC=document.getElementById('lcandles');
-    const words=['STAR ★','BUILD','CHAT','BILL $0.00','UMANG'];
-    const heights=[70,120,55,150,90,175,65,130,50,105,80];
-    heights.forEach(h=>{const c=document.createElement('div');c.className='lc';
-      c.innerHTML='<div class="f"></div><div class="st" style="height:'+h+'px"></div>';LC.appendChild(c)});
-    const lcs=[...LC.children];let wi=-1;
-    const iv=setInterval(()=>{p=Math.min(p+2.1+Math.random()*2.4,100);
-      el.textContent=String(Math.floor(p)).padStart(3,'0');BAR.style.width=p+'%';
-      const idx=Math.min(Math.floor(p/20),4);
-      if(idx!==wi){wi=idx;W.textContent=words[idx];W.classList.toggle('out',idx%2===1);
-        if(typeof scramble==='function')scramble(W)}
-      lcs.forEach((c,i)=>{if(p>=(i+1)*9)c.classList.add('on')});
-      if(p>=100){clearInterval(iv);W.textContent='UMANG ★';W.classList.remove('out');
-        setTimeout(()=>L.classList.add('done'),420)}},55)})();
+  (function(){let p=0;const el=document.getElementById('pct'),L=document.getElementById('loader');
+    const iv=setInterval(()=>{p=Math.min(p+Math.random()*14,100);
+      el.textContent=String(Math.floor(p)).padStart(3,'0');
+      if(p>=100){clearInterval(iv);setTimeout(()=>L.classList.add('done'),220)}},65)})();
   // candles
   (function(){const wrap=document.getElementById('candles');
     const heights=[150,210,120,260,180,300,140,230,110,200,160];
