@@ -52,7 +52,7 @@
   .barcode{height:40px;margin-top:16px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 5px,var(--ink) 5px 6px,transparent 6px 11px,var(--ink) 11px 15px,transparent 15px 18px)}
   /* stats line */
   .stats{margin-top:52px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:40px;border-top:1px solid var(--line);padding-top:44px;max-width:920px}
-  .stats b{font-family:"Fraunces",serif;font-weight:300;font-size:clamp(40px,5vw,64px);display:block;line-height:1}
+  .stats b{font-family:"Fraunces",serif;font-weight:300;font-size:clamp(32px,4vw,52px);display:block;line-height:1;white-space:nowrap}
   .stats span{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);display:block;margin-top:12px}
   /* end */
   .end{text-align:left}
@@ -168,7 +168,7 @@
   const cam=new THREE.PerspectiveCamera(50,innerWidth/innerHeight,.1,100);cam.position.z=15;
   const knot=new THREE.Mesh(
     new THREE.TorusKnotGeometry(2.1,.66,200,26),
-    new THREE.MeshStandardMaterial({color:0xff5c00,roughness:.28,metalness:.55,flatShading:true}));
+    new THREE.MeshStandardMaterial({color:0xff5c00,roughness:.28,metalness:.55,flatShading:true,transparent:true}));
   scene.add(knot);
   const wire=new THREE.Mesh(
     new THREE.TorusKnotGeometry(2.24,.7,90,14),
@@ -192,6 +192,7 @@
     knot.position.y=Math.cos(ang*1.4)*1.6+Math.sin(t*.8)*.25;
     const s=1-Math.sin(p*Math.PI)*.25;
     knot.scale.set(s,s,s);wire.scale.set(s,s,s);
+    knot.material.opacity=p>.78?Math.max(.18,1-(p-.78)*3.4):1;
     knot.rotation.x=t*.18+p*4;knot.rotation.y=t*.24+p*6;
     wire.position.copy(knot.position);wire.rotation.copy(knot.rotation);
     cam.position.x+=(mx*2.4-cam.position.x)*.04;
