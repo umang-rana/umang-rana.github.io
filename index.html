@@ -130,9 +130,15 @@
   a{color:var(--amber)}
   .reveal{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
   .reveal.on{opacity:1;transform:none}
+
+  #gl{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.9}
+  .wrap,.marquee{position:relative;z-index:2}
+  .tilt{transform-style:preserve-3d;will-change:transform}
+  .receipt{transform:rotate(2deg)}
 </style>
 </head>
 <body>
+<canvas id="gl"></canvas>
 <div id="loader"><div class="pct"><span id="pct">0</span><i>%</i></div><div class="cap">loading your AI · billing Umang $0</div></div>
 <div id="cursor"><span>CHAT ↓</span></div>
 <div id="bar"></div>
@@ -156,7 +162,7 @@
         <p class="sub" style="margin-top:16px">The chat in the corner answers questions about me, and it runs on <b>your</b> ChatGPT, Claude or Gemini account. My bill is right there →</p>
         <div class="pill"><span class="dot"></span> Live now · ask it "who is Umang?"</div>
       </div>
-      <div class="receipt" data-hover>
+      <div class="receipt tilt" data-hover>
         <h3>RECEIPT</h3>
         <div class="c">umang-rana.github.io · AI chat bill</div>
         <div class="rrow"><span>AI answers</span><span class="free">$0.00</span></div>
@@ -212,10 +218,10 @@
     <div class="shead"><span class="no">/03</span><h2>Built by a <em>storyteller,</em><br>not an engineer</h2></div>
     <p class="lead">3.5 years of B2B copywriting, LinkedIn ghostwriting and social media. In 2026 I posted 79 times on LinkedIn. These numbers are real, from my own analytics, not rounded up for this page:</p>
     <div class="nums">
-      <div class="num"><b data-count="2255031">0</b><span>impressions in 2026</span></div>
-      <div class="num"><b data-count="15346">0</b><span>reactions</span></div>
-      <div class="num"><b data-count="79">0</b><span>posts</span></div>
-      <div class="num"><b data-count="406718">0</b><span>best single post</span></div>
+      <div class="num tilt"><b data-count="2255031">0</b><span>impressions in 2026</span></div>
+      <div class="num tilt"><b data-count="15346">0</b><span>reactions</span></div>
+      <div class="num tilt"><b data-count="79">0</b><span>posts</span></div>
+      <div class="num tilt"><b data-count="406718">0</b><span>best single post</span></div>
     </div>
     <p class="lead" style="margin-top:34px">Developers will find AI Connect on GitHub. Everyone else needs someone to explain why it's magic, in words a human would actually share. <b>That's the job I applied for. This page is my cover letter.</b></p>
   </section>
@@ -265,6 +271,73 @@
   document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
 </script>
 
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+  const canvas=document.getElementById('gl');
+  const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  const scene=new THREE.Scene();
+  const cam=new THREE.PerspectiveCamera(55,innerWidth/innerHeight,.1,100);cam.position.z=14;
+  // main torus knot, wireframe orange
+  const knot=new THREE.Mesh(
+    new THREE.TorusKnotGeometry(3.4,1.05,220,28),
+    new THREE.MeshStandardMaterial({color:0xff5c00,wireframe:true,transparent:true,opacity:.34}));
+  knot.position.set(5.4,.6,-2);scene.add(knot);
+  // inner solid core
+  const core=new THREE.Mesh(
+    new THREE.IcosahedronGeometry(1.7,1),
+    new THREE.MeshStandardMaterial({color:0x1a1208,roughness:.25,metalness:.85,flatShading:true}));
+  core.position.copy(knot.position);scene.add(core);
+  // floating rings
+  const rings=[];
+  for(let i=0;i<5;i++){
+    const r=new THREE.Mesh(
+      new THREE.TorusGeometry(1+Math.random()*1.6,.035,10,90),
+      new THREE.MeshBasicMaterial({color:i%2?0xffb347:0xff5c00,transparent:true,opacity:.55}));
+    r.position.set(-8+Math.random()*16,-5+Math.random()*10,-4-Math.random()*4);
+    r.rotation.set(Math.random()*3,Math.random()*3,0);scene.add(r);rings.push(r);
+  }
+  // particles
+  const N=900,pos=new Float32Array(N*3);
+  for(let i=0;i<N*3;i++)pos[i]=(Math.random()-.5)*34;
+  const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  const pts=new THREE.Points(pg,new THREE.PointsMaterial({color:0xffb347,size:.045,transparent:true,opacity:.75}));
+  scene.add(pts);
+  scene.add(new THREE.AmbientLight(0xffffff,.35));
+  const l1=new THREE.PointLight(0xff5c00,2.4,40);l1.position.set(8,6,8);scene.add(l1);
+  const l2=new THREE.PointLight(0xffb347,1.4,40);l2.position.set(-9,-5,6);scene.add(l2);
+  let mx=0,my=0;
+  addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+  function resize(){renderer.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}
+  addEventListener('resize',resize);resize();
+  const clock=new THREE.Clock();
+  (function anim(){
+    requestAnimationFrame(anim);
+    const t=clock.getElapsedTime(),sc=scrollY;
+    knot.rotation.x=t*.22+sc*.0012;knot.rotation.y=t*.3;
+    core.rotation.x=-t*.35;core.rotation.y=t*.45;
+    knot.position.y=.6+Math.sin(t*.9)*.35-sc*.004;
+    core.position.y=knot.position.y;
+    rings.forEach((r,i)=>{r.rotation.x+=.004+i*.001;r.rotation.y+=.006;r.position.y+=Math.sin(t+i*2)*.003});
+    pts.rotation.y=t*.02;
+    cam.position.x+=(mx*3.2-cam.position.x)*.045;
+    cam.position.y+=(-my*2.2-cam.position.y)*.045;
+    cam.lookAt(0,0,0);
+    renderer.render(scene,cam);
+  })();
+  // 3D tilt cards
+  document.querySelectorAll('.tilt').forEach(el=>{
+    el.addEventListener('pointermove',e=>{
+      const r=el.getBoundingClientRect();
+      const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      el.style.transform=`perspective(900px) rotateY(${x*16}deg) rotateX(${-y*16}deg) scale(1.03)`;
+    });
+    el.addEventListener('pointerleave',()=>{el.style.transform=''});
+  });
+})();
+</script>
 <script src="https://cdn.jsdelivr.net/npm/@tensorpass/aiconnect-elements@0.1/dist/aiconnect-elements.js" data-site-key="tpk_vad7Q9Uqw1E2y27QaN6TESyN" defer></script>
 <aiconnect-chat variant="popup" system="You are the AI on Umang Rana's demo page, built with TensorPass AI Connect. Answer questions about Umang: he is a content and community specialist from Ahmedabad, India, with 3.5 years in B2B copywriting, LinkedIn ghostwriting and social media. In 2026 his 79 LinkedIn posts earned 2.25 million impressions and 15,346 reactions; his best post reached 406,718 impressions. He applied to TensorPass for Content and Community Lead and Social Media and Creator Manager roles, got shortlisted, and built this page in one night to engage with AI Connect, TensorPass's open-source SDK that lets a website's AI chat run on each visitor's own ChatGPT, Claude or Gemini account so the site pays nothing per answer. He is funny, meme-fluent, and writes in simple human words. Keep answers short, warm and specific. If asked something you do not know about Umang, say so honestly and point to his LinkedIn: linkedin.com/in/umangranaa. Never invent facts, metrics or experience."></aiconnect-chat>
 </body>
