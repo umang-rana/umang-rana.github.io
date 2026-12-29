@@ -3,78 +3,194 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ask Umang's AI — built with AI Connect by TensorPass</title>
-<meta name="description" content="A one-night demo by Umang Rana: an AI chat on this page that runs on your own ChatGPT, Claude or Gemini account, powered by TensorPass AI Connect.">
+<title>The $0 AI Chat — Umang × TensorPass AI Connect</title>
+<meta name="description" content="Umang Rana built an AI chat page in one night with TensorPass AI Connect. It runs on your ChatGPT, Claude or Gemini account. His bill: $0.">
 <style>
-  :root{--bg:#0c0c0e;--card:#16161a;--line:#26262c;--text:#f4f1ea;--muted:#a7a29a;--accent:#ff7a1a;--accent2:#ffb347}
+  :root{--bg:#0a0a0b;--ink:#f5efe4;--muted:#a39c8d;--orange:#ff6b00;--amber:#ffb347;--card:#141416;--line:#26262a;--green:#37d67a}
   *{box-sizing:border-box;margin:0;padding:0}
-  body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;line-height:1.6}
-  .wrap{max-width:860px;margin:0 auto;padding:56px 22px 90px}
-  .tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13px;color:var(--accent2);letter-spacing:.04em;text-transform:uppercase}
-  h1{font-size:clamp(34px,6vw,58px);line-height:1.08;margin:22px 0 16px;font-weight:800;letter-spacing:-.02em}
-  h1 .hl{color:var(--accent)}
-  .sub{font-size:19px;color:var(--muted);max-width:640px}
-  .cta{margin:34px 0 10px;background:linear-gradient(135deg,#1b1409,#16161a);border:1px solid #3a2a16;border-radius:18px;padding:26px}
-  .cta h2{font-size:22px;margin-bottom:8px}
-  .cta p{color:var(--muted)}
-  .arrow{font-size:26px;color:var(--accent)}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin:38px 0}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
-  .card .n{font-size:13px;color:var(--accent);font-weight:700;letter-spacing:.06em}
-  .card h3{margin:8px 0 6px;font-size:18px}
-  .card p{color:var(--muted);font-size:15px}
-  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin:20px 0 38px}
-  .stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;text-align:center}
-  .stat b{display:block;font-size:28px;color:var(--accent2)}
-  .stat span{color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.05em}
-  h2.sec{font-size:26px;margin:44px 0 6px}
-  p.body{color:var(--muted);max-width:680px}
-  a{color:var(--accent2)}
-  footer{margin-top:60px;border-top:1px solid var(--line);padding-top:22px;color:var(--muted);font-size:14px}
-  .try{margin-top:14px;font-size:15px;color:var(--text)}
-  .try li{margin:6px 0 6px 20px;color:var(--muted)}
-  .try li b{color:var(--text)}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:"Avenir Next",-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif;overflow-x:hidden;line-height:1.55}
+  ::selection{background:var(--orange);color:#000}
+  .glow{position:fixed;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(255,107,0,.16),transparent 65%);pointer-events:none;transform:translate(-50%,-50%);z-index:0;transition:opacity .3s}
+  .wrap{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:0 22px}
+  /* ticker */
+  .ticker{border-bottom:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:10px 0;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .ticker div{display:inline-block;animation:tick 26s linear infinite}
+  .ticker b{color:var(--orange)}
+  @keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  /* hero */
+  .hero{padding:84px 0 30px;position:relative}
+  .stamp{position:absolute;right:0;top:64px;transform:rotate(9deg);border:2px solid var(--orange);color:var(--orange);border-radius:10px;padding:8px 14px;font-weight:800;letter-spacing:.1em;font-size:13px;text-transform:uppercase;background:rgba(255,107,0,.06)}
+  .kicker{color:var(--amber);letter-spacing:.18em;text-transform:uppercase;font-size:13px;font-weight:700}
+  h1{font-size:clamp(44px,8.5vw,96px);line-height:.98;font-weight:900;letter-spacing:-.03em;margin:18px 0 8px;text-transform:uppercase}
+  h1 .zero{color:var(--orange);-webkit-text-stroke:0}
+  h1 .outline{color:transparent;-webkit-text-stroke:2px var(--ink)}
+  .rot{height:1.5em;overflow:hidden;font-size:clamp(20px,3.4vw,30px);font-weight:700;color:var(--amber)}
+  .rot span{display:block;animation:rot 9s ease-in-out infinite}
+  @keyframes rot{0%,26%{transform:translateY(0)}33%,59%{transform:translateY(-1.5em)}66%,92%{transform:translateY(-3em)}100%{transform:translateY(-4.5em)}}
+  .sub{color:var(--muted);font-size:18px;max-width:640px;margin-top:16px}
+  .sub b{color:var(--ink)}
+  /* receipt */
+  .split{display:grid;grid-template-columns:1.15fr .85fr;gap:26px;margin:54px 0 10px;align-items:start}
+  @media(max-width:760px){.split{grid-template-columns:1fr}.stamp{display:none}}
+  .receipt{background:#f7f2e7;color:#171512;border-radius:6px;padding:28px 26px;font-family:"SF Mono",ui-monospace,Menlo,monospace;transform:rotate(-1.6deg);box-shadow:0 24px 60px rgba(0,0,0,.55);position:relative}
+  .receipt:before,.receipt:after{content:"";position:absolute;left:0;right:0;height:10px;background:radial-gradient(circle at 8px -2px,transparent 7px,#f7f2e7 7.5px);background-size:16px 10px}
+  .receipt:before{top:-9px;transform:rotate(180deg)}
+  .receipt:after{bottom:-9px}
+  .receipt h3{text-align:center;letter-spacing:.2em;font-size:15px}
+  .receipt .c{text-align:center;font-size:12px;color:#6b655a;margin:4px 0 16px}
+  .row{display:flex;justify-content:space-between;gap:14px;font-size:14px;padding:7px 0;border-bottom:1px dashed #cfc6b4}
+  .row .free{color:#0d7a3e;font-weight:800}
+  .total{display:flex;justify-content:space-between;font-size:22px;font-weight:900;padding-top:16px}
+  .receipt .foot{text-align:center;font-size:12px;color:#6b655a;margin-top:14px}
+  .barcode{height:38px;margin-top:12px;background:repeating-linear-gradient(90deg,#171512 0 2px,transparent 2px 5px,#171512 5px 6px,transparent 6px 11px,#171512 11px 14px,transparent 14px 17px)}
+  /* chat bubbles */
+  .bubbles{display:flex;flex-direction:column;gap:12px}
+  .bub{max-width:88%;padding:14px 18px;border-radius:20px;font-size:16px;animation:pop .6s both}
+  .bub.me{align-self:flex-end;background:var(--orange);color:#140a00;font-weight:600;border-bottom-right-radius:6px}
+  .bub.ai{align-self:flex-start;background:var(--card);border:1px solid var(--line);border-bottom-left-radius:6px}
+  .bub small{display:block;color:var(--muted);font-size:12px;margin-top:6px}
+  .bub.me small{color:rgba(20,10,0,.6)}
+  @keyframes pop{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+  .bub:nth-child(2){animation-delay:.25s}.bub:nth-child(3){animation-delay:.5s}.bub:nth-child(4){animation-delay:.75s}
+  /* sections */
+  h2{font-size:clamp(28px,4.6vw,44px);font-weight:900;letter-spacing:-.02em;text-transform:uppercase;margin:84px 0 14px}
+  h2 em{color:var(--orange);font-style:normal}
+  .lead{color:var(--muted);font-size:17px;max-width:700px}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:30px}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;position:relative;overflow:hidden;transition:transform .25s,border-color .25s}
+  .step:hover{transform:translateY(-5px) rotate(-.4deg);border-color:var(--orange)}
+  .step .big{font-size:64px;font-weight:900;color:transparent;-webkit-text-stroke:1.5px #3a3a40;line-height:1}
+  .step h3{margin:12px 0 8px;font-size:19px}
+  .step p{color:var(--muted);font-size:15px}
+  code{background:#000;border:1px solid var(--line);border-radius:6px;padding:1px 7px;color:var(--amber);font-size:13.5px}
+  /* numbers */
+  .nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-top:30px}
+  .num{border:1px solid var(--line);border-radius:20px;padding:26px 22px;background:linear-gradient(160deg,#17130c,var(--card))}
+  .num b{font-size:42px;font-weight:900;color:var(--amber);display:block;line-height:1.05}
+  .num span{color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.08em}
+  /* terminal */
+  .term{background:#050505;border:1px solid var(--line);border-radius:16px;margin-top:30px;overflow:hidden}
+  .term .bar{display:flex;gap:7px;padding:12px 16px;border-bottom:1px solid var(--line)}
+  .term .bar i{width:11px;height:11px;border-radius:50%;background:#333}
+  .term .bar i:first-child{background:#ff5f57}.term .bar i:nth-child(2){background:#febc2e}.term .bar i:nth-child(3){background:#28c840}
+  .term pre{padding:20px;font-family:ui-monospace,Menlo,monospace;font-size:13.5px;line-height:1.75;overflow-x:auto;color:#cfc9bb}
+  .term .g{color:var(--green)}.term .o{color:var(--amber)}.term .d{color:#6f6a5e}
+  /* final */
+  .final{margin:90px 0 0;background:linear-gradient(135deg,#2a1503,#141416 60%);border:1px solid #4a2c0d;border-radius:26px;padding:44px 34px;text-align:center}
+  .final h2{margin:0 0 12px}
+  .final p{color:var(--muted);max-width:560px;margin:0 auto}
+  .btns{margin-top:26px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .btn{display:inline-block;padding:14px 26px;border-radius:999px;font-weight:800;text-decoration:none;font-size:15px}
+  .btn.solid{background:var(--orange);color:#140a00}
+  .btn.ghost{border:1px solid var(--line);color:var(--ink)}
+  footer{padding:44px 0 110px;color:var(--muted);font-size:14px;text-align:center}
+  a{color:var(--amber)}
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}
+  .reveal.on{opacity:1;transform:none}
 </style>
 </head>
 <body>
+<div class="glow" id="glow"></div>
+
+<div class="ticker"><div>
+  No API key on this page <b>✦</b> Runs on your ChatGPT / Claude / Gemini <b>✦</b> Site pays $0 per answer <b>✦</b> Built in one night <b>✦</b> Open source SDK <b>✦</b>&nbsp;
+  No API key on this page <b>✦</b> Runs on your ChatGPT / Claude / Gemini <b>✦</b> Site pays $0 per answer <b>✦</b> Built in one night <b>✦</b> Open source SDK <b>✦</b>&nbsp;
+</div></div>
+
 <div class="wrap">
-  <span class="tag">Built in one night · TensorPass AI Connect demo</span>
-  <h1>This page has an AI chat.<br>It runs on <span class="hl">your</span> account, not mine.</h1>
-  <p class="sub">Hi, I'm Umang Rana. I write content and build communities. TensorPass shortlisted me and said: engage with the project. So instead of just starring the repo, I built this page with their open-source SDK, AI Connect.</p>
+  <section class="hero">
+    <div class="stamp">Shortlisted<br>&amp; shipping</div>
+    <div class="kicker">Umang Rana × TensorPass AI Connect</div>
+    <h1>The <span class="zero">$0</span><br><span class="outline">AI chat</span></h1>
+    <div class="rot">
+      <span>Ask it who Umang is ↓</span>
+      <span>Ask it why TensorPass ↓</span>
+      <span>Ask it for a meme caption ↓</span>
+      <span>Ask it who Umang is ↓</span>
+    </div>
+    <p class="sub">Hi, I'm <b>Umang</b>. I write content and build communities. TensorPass shortlisted me and said <b>"engage with the project."</b> Most people star the repo. I starred it, then built this page with their SDK in one night. The chat in the corner answers about me, and it runs on <b>your</b> AI account. My bill is on the right.</p>
 
-  <div class="cta">
-    <h2>Try it <span class="arrow">↘</span></h2>
-    <p>Tap the chat button at the bottom corner and ask anything about me. The answer runs on your own ChatGPT, Claude or Gemini account through AI Wallet. This page pays nothing per answer and holds no API key.</p>
-    <ul class="try">
-      <li><b>"Who is Umang and what does he do?"</b></li>
-      <li><b>"Why does he want to work at TensorPass?"</b></li>
-      <li><b>"Write a meme caption about AI chatbots."</b></li>
-    </ul>
-  </div>
+    <div class="split">
+      <div class="bubbles">
+        <div class="bub me">wait, who pays for this chat??<small>you, probably</small></div>
+        <div class="bub ai">You do. Well, your ChatGPT / Claude / Gemini plan does. Umang pays nothing. That's the whole trick of AI Connect.<small>answered on your account</small></div>
+        <div class="bub me">and he's not even a developer?</div>
+        <div class="bub ai">Correct. Content and community guy. One script tag, one element, one night. Imagine him with your community full-time.<small>still your account. still $0 for him</small></div>
+      </div>
 
-  <h2 class="sec">Why this is clever</h2>
-  <p class="body">Every website wants an AI chat. Almost none want the bill. Normally the site pays for every answer, on one API key, and eats the abuse. AI Connect flips it: the visitor's own AI plan does the work, the site's data stays on the site, and nobody's credentials leave their wallet.</p>
+      <div class="receipt">
+        <h3>RECEIPT</h3>
+        <div class="c">umang-rana.github.io · AI chat bill</div>
+        <div class="row"><span>AI answers</span><span class="free">$0.00</span></div>
+        <div class="row"><span>API keys stored</span><span class="free">0</span></div>
+        <div class="row"><span>Backend servers</span><span class="free">0</span></div>
+        <div class="row"><span>Visitor credentials seen</span><span class="free">never</span></div>
+        <div class="row"><span>Time to build</span><span>1 night</span></div>
+        <div class="row"><span>Developer required</span><span>nope</span></div>
+        <div class="total"><span>TOTAL</span><span>$0.00</span></div>
+        <div class="barcode"></div>
+        <div class="foot">thank you for bringing your own AI</div>
+      </div>
+    </div>
+  </section>
 
-  <div class="grid">
-    <div class="card"><div class="n">STEP 1</div><h3>One script tag</h3><p>I added the AI Connect elements script with my site key. No backend, no API key on this page.</p></div>
-    <div class="card"><div class="n">STEP 2</div><h3>One element</h3><p>A single <code>&lt;aiconnect-chat&gt;</code> element with a system prompt about me. That's the whole integration.</p></div>
-    <div class="card"><div class="n">STEP 3</div><h3>Your account answers</h3><p>You connect ChatGPT, Claude or Gemini in AI Wallet, approve this site once, and chat. Your plan, your limits, your data.</p></div>
-  </div>
+  <section class="reveal">
+    <h2>Every site wants AI.<br>Nobody wants <em>the bill.</em></h2>
+    <p class="lead">Normally a website pays for every answer, on one API key, and eats the abuse when someone asks the chatbot to write a novel. AI Connect flips it: the visitor's own AI plan does the work, the site's data stays on the site, and credentials never leave the visitor's wallet. Here's my entire integration:</p>
+    <div class="steps">
+      <div class="step"><div class="big">01</div><h3>One script tag</h3><p>The AI Connect elements script, carrying my public site key. No backend. No secret key hiding in the page.</p></div>
+      <div class="step"><div class="big">02</div><h3>One element</h3><p>A single <code>&lt;aiconnect-chat&gt;</code> with a system prompt about me. That is genuinely the whole build.</p></div>
+      <div class="step"><div class="big">03</div><h3>Your account answers</h3><p>You connect ChatGPT, Claude or Gemini in AI Wallet, approve this site once, and chat. Your plan, your limits.</p></div>
+    </div>
 
-  <h2 class="sec">Who built this</h2>
-  <p class="body">I'm a content and community person, not a developer. 3.5 years of B2B copywriting, ghostwriting and social media. In 2026 I posted 79 times on LinkedIn. The numbers below are real, pulled from my own analytics. If I can ship this demo in a night, imagine what I'd do with your community full-time.</p>
+    <div class="term">
+      <div class="bar"><i></i><i></i><i></i></div>
+      <pre><span class="d">&lt;!-- the whole integration. yes, really. --&gt;</span>
+<span class="g">&lt;script</span> src=<span class="o">"https://cdn.jsdelivr.net/npm/@tensorpass/aiconnect-elements@0.1/dist/aiconnect-elements.js"</span>
+        data-site-key=<span class="o">"tpk_…"</span> defer<span class="g">&gt;&lt;/script&gt;</span>
+<span class="g">&lt;aiconnect-chat</span> variant=<span class="o">"popup"</span>
+  system=<span class="o">"You are the AI on Umang's demo page…"</span><span class="g">&gt;&lt;/aiconnect-chat&gt;</span></pre>
+    </div>
+  </section>
 
-  <div class="stats">
-    <div class="stat"><b>2.25M</b><span>LinkedIn impressions in 2026</span></div>
-    <div class="stat"><b>15,346</b><span>reactions</span></div>
-    <div class="stat"><b>79</b><span>posts</span></div>
-    <div class="stat"><b>406K</b><span>best single post</span></div>
-  </div>
+  <section class="reveal">
+    <h2>Built by a <em>storyteller,</em><br>not an engineer</h2>
+    <p class="lead">3.5 years of B2B copywriting, LinkedIn ghostwriting and social media. In 2026 I posted 79 times on LinkedIn. These numbers are real, from my own analytics, not rounded up for this page:</p>
+    <div class="nums">
+      <div class="num"><b data-count="2255031">0</b><span>impressions in 2026</span></div>
+      <div class="num"><b data-count="15346">0</b><span>reactions</span></div>
+      <div class="num"><b data-count="79">0</b><span>posts</span></div>
+      <div class="num"><b data-count="406718">0</b><span>best single post</span></div>
+    </div>
+    <p class="lead" style="margin-top:26px">Developers will find AI Connect on GitHub. Everyone else needs someone to explain why it's magic, in words a human would actually share. That's the job I applied for. This page is my cover letter.</p>
+  </section>
 
-  <p class="body">Find me on <a href="https://www.linkedin.com/in/umangranaa/">LinkedIn</a> and <a href="https://github.com/umang-rana">GitHub</a>. The SDK behind this page is open source: <a href="https://github.com/tensorpass/aiconnect">tensorpass/aiconnect</a>. Star it. I did.</p>
+  <section class="final reveal">
+    <h2>Now press the chat button.</h2>
+    <p>Ask it anything about me. Then ask yourself why your community content doesn't feel like this.</p>
+    <div class="btns">
+      <a class="btn solid" href="https://www.linkedin.com/in/umangranaa/">Umang on LinkedIn</a>
+      <a class="btn ghost" href="https://github.com/umang-rana">GitHub: umang-rana</a>
+      <a class="btn ghost" href="https://github.com/tensorpass/aiconnect">Star AI Connect ★</a>
+    </div>
+  </section>
 
-  <footer>Built by Umang Rana with <a href="https://tensorpass.app">TensorPass AI Connect</a>. No cookies were harmed. No API keys live on this page.</footer>
+  <footer>Built in one night by Umang Rana with <a href="https://tensorpass.app">TensorPass AI Connect</a> · No API keys live on this page · Your AI, your rules</footer>
 </div>
+
+<script>
+  const glow=document.getElementById('glow');
+  addEventListener('pointermove',e=>{glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px'});
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.15});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  const cio=new IntersectionObserver(es=>es.forEach(e=>{
+    if(!e.isIntersecting)return;cio.unobserve(e.target);
+    const end=+e.target.dataset.count,t0=performance.now();
+    (function step(t){const p=Math.min((t-t0)/1600,1);e.target.textContent=Math.round(end*(1-Math.pow(1-p,3))).toLocaleString('en-IN');if(p<1)requestAnimationFrame(step)})(t0);
+  }),{threshold:.4});
+  document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
+</script>
 
 <script src="https://cdn.jsdelivr.net/npm/@tensorpass/aiconnect-elements@0.1/dist/aiconnect-elements.js" data-site-key="tpk_vad7Q9Uqw1E2y27QaN6TESyN" defer></script>
 <aiconnect-chat variant="popup" system="You are the AI on Umang Rana's demo page, built with TensorPass AI Connect. Answer questions about Umang: he is a content and community specialist from Ahmedabad, India, with 3.5 years in B2B copywriting, LinkedIn ghostwriting and social media. In 2026 his 79 LinkedIn posts earned 2.25 million impressions and 15,346 reactions; his best post reached 406,718 impressions. He applied to TensorPass for Content and Community Lead and Social Media and Creator Manager roles, got shortlisted, and built this page in one night to engage with AI Connect, TensorPass's open-source SDK that lets a website's AI chat run on each visitor's own ChatGPT, Claude or Gemini account so the site pays nothing per answer. He is funny, meme-fluent, and writes in simple human words. Keep answers short, warm and specific. If asked something you do not know about Umang, say so honestly and point to his LinkedIn: linkedin.com/in/umangranaa. Never invent facts, metrics or experience."></aiconnect-chat>
