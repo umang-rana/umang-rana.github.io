@@ -167,11 +167,11 @@
   const scene=new THREE.Scene();
   const cam=new THREE.PerspectiveCamera(50,innerWidth/innerHeight,.1,100);cam.position.z=15;
   const knot=new THREE.Mesh(
-    new THREE.TorusKnotGeometry(2.6,.82,200,26),
+    new THREE.TorusKnotGeometry(2.1,.66,200,26),
     new THREE.MeshStandardMaterial({color:0xff5c00,roughness:.28,metalness:.55,flatShading:true}));
   scene.add(knot);
   const wire=new THREE.Mesh(
-    new THREE.TorusKnotGeometry(2.75,.86,90,14),
+    new THREE.TorusKnotGeometry(2.24,.7,90,14),
     new THREE.MeshBasicMaterial({color:0x16130e,wireframe:true,transparent:true,opacity:.10}));
   scene.add(wire);
   scene.add(new THREE.AmbientLight(0xffffff,.55));
@@ -188,7 +188,7 @@
     const max=document.documentElement.scrollHeight-innerHeight;
     const p=max>0?scrollY/max:0;               // story progress 0..1
     const ang=p*Math.PI*2;
-    knot.position.x=Math.sin(ang)*6.2;         // travels left <-> right per chapter
+    knot.position.x=Math.sin(ang)*7.6;         // travels left <-> right per chapter
     knot.position.y=Math.cos(ang*1.4)*1.6+Math.sin(t*.8)*.25;
     const s=1-Math.sin(p*Math.PI)*.25;
     knot.scale.set(s,s,s);wire.scale.set(s,s,s);
