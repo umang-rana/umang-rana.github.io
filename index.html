@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ask Umang's AI — built with AI Connect by TensorPass</title>
+<meta name="description" content="A one-night demo by Umang Rana: an AI chat on this page that runs on your own ChatGPT, Claude or Gemini account, powered by TensorPass AI Connect.">
+<style>
+  :root{--bg:#0c0c0e;--card:#16161a;--line:#26262c;--text:#f4f1ea;--muted:#a7a29a;--accent:#ff7a1a;--accent2:#ffb347}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;line-height:1.6}
+  .wrap{max-width:860px;margin:0 auto;padding:56px 22px 90px}
+  .tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13px;color:var(--accent2);letter-spacing:.04em;text-transform:uppercase}
+  h1{font-size:clamp(34px,6vw,58px);line-height:1.08;margin:22px 0 16px;font-weight:800;letter-spacing:-.02em}
+  h1 .hl{color:var(--accent)}
+  .sub{font-size:19px;color:var(--muted);max-width:640px}
+  .cta{margin:34px 0 10px;background:linear-gradient(135deg,#1b1409,#16161a);border:1px solid #3a2a16;border-radius:18px;padding:26px}
+  .cta h2{font-size:22px;margin-bottom:8px}
+  .cta p{color:var(--muted)}
+  .arrow{font-size:26px;color:var(--accent)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin:38px 0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+  .card .n{font-size:13px;color:var(--accent);font-weight:700;letter-spacing:.06em}
+  .card h3{margin:8px 0 6px;font-size:18px}
+  .card p{color:var(--muted);font-size:15px}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin:20px 0 38px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;text-align:center}
+  .stat b{display:block;font-size:28px;color:var(--accent2)}
+  .stat span{color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.05em}
+  h2.sec{font-size:26px;margin:44px 0 6px}
+  p.body{color:var(--muted);max-width:680px}
+  a{color:var(--accent2)}
+  footer{margin-top:60px;border-top:1px solid var(--line);padding-top:22px;color:var(--muted);font-size:14px}
+  .try{margin-top:14px;font-size:15px;color:var(--text)}
+  .try li{margin:6px 0 6px 20px;color:var(--muted)}
+  .try li b{color:var(--text)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="tag">Built in one night · TensorPass AI Connect demo</span>
+  <h1>This page has an AI chat.<br>It runs on <span class="hl">your</span> account, not mine.</h1>
+  <p class="sub">Hi, I'm Umang Rana. I write content and build communities. TensorPass shortlisted me and said: engage with the project. So instead of just starring the repo, I built this page with their open-source SDK, AI Connect.</p>
+
+  <div class="cta">
+    <h2>Try it <span class="arrow">↘</span></h2>
+    <p>Tap the chat button at the bottom corner and ask anything about me. The answer runs on your own ChatGPT, Claude or Gemini account through AI Wallet. This page pays nothing per answer and holds no API key.</p>
+    <ul class="try">
+      <li><b>"Who is Umang and what does he do?"</b></li>
+      <li><b>"Why does he want to work at TensorPass?"</b></li>
+      <li><b>"Write a meme caption about AI chatbots."</b></li>
+    </ul>
+  </div>
+
+  <h2 class="sec">Why this is clever</h2>
+  <p class="body">Every website wants an AI chat. Almost none want the bill. Normally the site pays for every answer, on one API key, and eats the abuse. AI Connect flips it: the visitor's own AI plan does the work, the site's data stays on the site, and nobody's credentials leave their wallet.</p>
+
+  <div class="grid">
+    <div class="card"><div class="n">STEP 1</div><h3>One script tag</h3><p>I added the AI Connect elements script with my site key. No backend, no API key on this page.</p></div>
+    <div class="card"><div class="n">STEP 2</div><h3>One element</h3><p>A single <code>&lt;aiconnect-chat&gt;</code> element with a system prompt about me. That's the whole integration.</p></div>
+    <div class="card"><div class="n">STEP 3</div><h3>Your account answers</h3><p>You connect ChatGPT, Claude or Gemini in AI Wallet, approve this site once, and chat. Your plan, your limits, your data.</p></div>
+  </div>
+
+  <h2 class="sec">Who built this</h2>
+  <p class="body">I'm a content and community person, not a developer. 3.5 years of B2B copywriting, ghostwriting and social media. In 2026 I posted 79 times on LinkedIn. The numbers below are real, pulled from my own analytics. If I can ship this demo in a night, imagine what I'd do with your community full-time.</p>
+
+  <div class="stats">
+    <div class="stat"><b>2.25M</b><span>LinkedIn impressions in 2026</span></div>
+    <div class="stat"><b>15,346</b><span>reactions</span></div>
+    <div class="stat"><b>79</b><span>posts</span></div>
+    <div class="stat"><b>406K</b><span>best single post</span></div>
+  </div>
+
+  <p class="body">Find me on <a href="https://www.linkedin.com/in/umangranaa/">LinkedIn</a> and <a href="https://github.com/umang-rana">GitHub</a>. The SDK behind this page is open source: <a href="https://github.com/tensorpass/aiconnect">tensorpass/aiconnect</a>. Star it. I did.</p>
+
+  <footer>Built by Umang Rana with <a href="https://tensorpass.app">TensorPass AI Connect</a>. No cookies were harmed. No API keys live on this page.</footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@tensorpass/aiconnect-elements@0.1/dist/aiconnect-elements.js" data-site-key="tpk_vad7Q9Uqw1E2y27QaN6TESyN" defer></script>
+<aiconnect-chat variant="popup" system="You are the AI on Umang Rana's demo page, built with TensorPass AI Connect. Answer questions about Umang: he is a content and community specialist from Ahmedabad, India, with 3.5 years in B2B copywriting, LinkedIn ghostwriting and social media. In 2026 his 79 LinkedIn posts earned 2.25 million impressions and 15,346 reactions; his best post reached 406,718 impressions. He applied to TensorPass for Content and Community Lead and Social Media and Creator Manager roles, got shortlisted, and built this page in one night to engage with AI Connect, TensorPass's open-source SDK that lets a website's AI chat run on each visitor's own ChatGPT, Claude or Gemini account so the site pays nothing per answer. He is funny, meme-fluent, and writes in simple human words. Keep answers short, warm and specific. If asked something you do not know about Umang, say so honestly and point to his LinkedIn: linkedin.com/in/umangranaa. Never invent facts, metrics or experience."></aiconnect-chat>
+</body>
+</html>
