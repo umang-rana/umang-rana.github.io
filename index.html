@@ -111,6 +111,32 @@
   .card.reveal.on.left{transform:rotate(-2deg)}
   .card.reveal.on.right{transform:rotate(2deg)}
   .card.reveal.on.mid{transform:rotate(-1deg)}
+
+  /* moving elements */
+  .floaty{position:absolute;color:var(--grey);pointer-events:none;animation:floaty 7s ease-in-out infinite}
+  @keyframes floaty{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-26px) rotate(8deg)}}
+  .hero{position:relative}
+  .ticker{overflow:hidden;white-space:nowrap;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0;margin:70px 0 0}
+  .ticker div{display:inline-block;animation:tick 26s linear infinite;font-weight:900;text-transform:uppercase;font-size:30px;letter-spacing:-.01em}
+  .ticker .out{color:transparent;-webkit-text-stroke:1.2px var(--ink)}
+  @keyframes tick{to{transform:translateX(-50%)}}
+  .candle .flame{animation:flick 1.8s ease-in-out infinite;transform-origin:50% 100%}
+  @keyframes flick{0%,100%{transform:scaleY(1) rotate(-2deg)}50%{transform:scaleY(1.22) rotate(2.5deg)}}
+  .card{transition:box-shadow .4s}
+  .card:hover{box-shadow:0 50px 110px rgba(255,140,40,.16)}
+  .stats>div{transition:.35s;padding:18px;border-radius:16px}
+  .stats>div:hover{background:var(--ink);color:#000;transform:translateY(-8px) rotate(-1deg)}
+  .stats>div:hover span{color:#333}
+  .badge{position:absolute;right:44px;top:-64px;width:150px;height:150px;animation:spin 14s linear infinite;z-index:3}
+  .badge text{font-size:12.5px;letter-spacing:.32em;text-transform:uppercase;fill:#0a0a0a;font-weight:700}
+  .badge .core{font-size:44px;fill:#0a0a0a}
+  footer{position:relative}
+  .wordmark span{display:inline-block;transition:.3s;cursor:default}
+  .wordmark span:hover{color:transparent;-webkit-text-stroke:2.5px #0a0a0a;transform:translateY(-16px) rotate(-4deg)}
+  .fmarquee{overflow:hidden;white-space:nowrap;border-top:1px solid #c9c9c9;border-bottom:1px solid #c9c9c9;padding:12px 0;margin-bottom:56px}
+  .fmarquee div{display:inline-block;animation:tick 20s linear infinite reverse;font-family:"Fraunces",serif;font-style:italic;font-size:26px}
+  #starcur{position:fixed;z-index:90;pointer-events:none;color:var(--ink);font-size:18px;transform:translate(-50%,-50%);transition:opacity .3s;mix-blend-mode:difference}
+  .clock{font-family:ui-monospace,monospace;font-size:14px}
 </style>
 </head>
 <body>
@@ -126,7 +152,7 @@
     <a href="https://github.com/tensorpass/aiconnect">Star the repo</a>
   </nav>
 
-  <header class="hero">
+  <header class="hero"><span class="floaty" style="right:6%;top:26px;font-size:44px">✳</span><span class="floaty" style="left:44%;top:-6px;font-size:26px;animation-delay:1.2s">○</span><span class="floaty" style="right:22%;bottom:8px;font-size:30px;animation-delay:2s">★</span>
     <h1>
       <span class="row"><span class="scramble">An AI chat</span></span>
       <span class="row"><span class="oval">that costs</span><span class="burst">✳</span><span class="scramble">nothing</span></span>
@@ -137,6 +163,7 @@
   </header>
 
   <div class="candles" id="candles"></div>
+<div class="ticker"><div>Ask the chat <span class="out">✳ $0 bill ✳</span> Ask the chat <span class="out">✳ $0 bill ✳</span> Ask the chat <span class="out">✳ $0 bill ✳</span> Ask the chat <span class="out">✳ $0 bill ✳</span>&nbsp;</div></div>
 </div>
 
 <div class="wrap pin-wrap" id="story">
@@ -217,13 +244,15 @@
 </div>
 
 <footer>
+  <svg class="badge" viewBox="0 0 150 150"><defs><path id="circ" d="M75,75 m-56,0 a56,56 0 1,1 112,0 a56,56 0 1,1 -112,0"/></defs><text><textPath href="#circ">Built in one night · $0 chat · </textPath></text><text class="core" x="75" y="92" text-anchor="middle">★</text></svg>
   <div class="wrap">
+    <div class="fmarquee"><div>your AI, your rules — my bill is $0 — your AI, your rules — my bill is $0 —&nbsp;</div></div>
     <div class="fcols">
       <div><h5>The story</h5><a href="#story">Chapters</a><a href="#numbers">Numbers</a><a href="#links">Links</a></div>
       <div><h5>Find me</h5><a href="https://www.linkedin.com/in/umangranaa/">LinkedIn</a><a href="https://github.com/umang-rana">GitHub</a></div>
-      <div><h5>Built with</h5><p>TensorPass AI Connect. Your AI, your rules, my bill: $0.</p></div>
+      <div><h5>Built with</h5><p>TensorPass AI Connect. Your AI, your rules, my bill: $0.</p><p class="clock" style="margin-top:18px">Ahmedabad <span id="clock">--:--:--</span> IST</p></div>
     </div>
-    <div class="wordmark">Umang</div>
+    <div class="wordmark"><span>U</span><span>m</span><span>a</span><span>n</span><span>g</span><span>★</span></div>
   </div>
 </footer>
 
@@ -258,6 +287,24 @@
   const io=new IntersectionObserver(es=>es.forEach(e=>{
     if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.14});
   document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // live clock
+  setInterval(()=>{const el=document.getElementById('clock');
+    if(el)el.textContent=new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Kolkata'})},1000);
+  // star cursor follower
+  const sc=document.createElement('div');sc.id='starcur';sc.textContent='✳';document.body.appendChild(sc);
+  let sx=innerWidth/2,sy=innerHeight/2,tx2=sx,ty2=sy;
+  addEventListener('pointermove',e=>{tx2=e.clientX+22;ty2=e.clientY+22});
+  (function loop2(){sx+=(tx2-sx)*.12;sy+=(ty2-sy)*.12;
+    sc.style.left=sx+'px';sc.style.top=sy+'px';
+    sc.style.transform=`translate(-50%,-50%) rotate(${performance.now()/14}deg)`;
+    requestAnimationFrame(loop2)})();
+  // card parallax drift
+  const cards=document.querySelectorAll('.card');
+  addEventListener('scroll',()=>{cards.forEach((c,i)=>{
+    const r=c.getBoundingClientRect();
+    const off=(r.top+r.height/2-innerHeight/2)*-.045*(i%2?1:-1);
+    c.style.translate=`0 ${off.toFixed(1)}px`})},{passive:true});
   // counters
   const cio=new IntersectionObserver(es=>es.forEach(e=>{
     if(!e.isIntersecting)return;cio.unobserve(e.target);
